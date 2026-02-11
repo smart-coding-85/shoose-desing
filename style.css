@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #eef2f5;
+    padding: 40px;
+}
+
+.main-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 60px;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 1400px;
+}
+
+.variant-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+.variant-title {
+    font-size: 1.1rem;
+    color: #666;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   UNIVERSAL CARD DESIGN (Base Structure)
+   ========================================= */
+.card {
+    position: relative;
+    width: 320px;
+    height: 320px;
+    cursor: pointer;
+}
+
+/* Circle Background */
+.card .container-image {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1), inset 0 0 20px rgba(0,0,0,0.02);
+    display: flex; justify-content: center; align-items: center;
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 10;
+}
+
+.card:hover .container-image {
+    width: 90px; height: 90px;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+}
+
+.card .image-circle {
+    width: 110px;
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.2));
+}
+
+/* Content Box (Expands on Hover) */
+.card .content {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0.5);
+    width: 320px; height: 200px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 5;
+}
+
+.card:hover .content {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.card .detail {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    width: 50%;
+    z-index: 2;
+}
+
+.card .detail span {
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.card .detail p {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.card .detail button {
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 5px;
+}
+
+.card .detail button:hover {
+    transform: translateY(-2px);
+}
+
+.card .product-image {
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-15deg);
+    width: 140px;
+    transition: 0.5s;
+    z-index: 20; /* Ensure image floats above content */
+}
+
+.card:hover .product-image {
+    right: -20px;
+    transform: translateY(-50%) rotate(0deg);
+}
+
+.card .img-product {
+    width: 100%;
+    filter: drop-shadow(0 15px 15px rgba(0,0,0,0.3));
+}
+
+/* =========================================
+   COLOR THEMES
+   ========================================= */
+
+/* --- Theme 1: Classic (White/Brown) --- */
+.theme-classic .container-image {
+    background: #ffffff;
+}
+.theme-classic .content {
+    background: #ffffff;
+}
+.theme-classic .detail span {
+    color: #333;
+}
+.theme-classic .detail p {
+    color: #b8854b;
+}
+.theme-classic .detail button {
+    background: #333;
+    color: white;
+}
+.theme-classic .detail button:hover {
+    background: #b8854b;
+}
+.theme-classic .fil-shoes1 {
+    fill: #b8854b; /* Shoe accent color */
+}
+.theme-classic .fil-shoes2 {
+    fill: #333; /* Shoe main color */
+}
+
+/* --- Theme 2: Dark Neon (Black/Green) --- */
+.theme-dark .container-image {
+    background: #1a1a1a;
+    border: 1px solid #333;
+}
+.theme-dark .content {
+    background: #1a1a1a;
+    border: 1px solid #333;
+}
+.theme-dark .detail span {
+    color: #ffffff;
+}
+.theme-dark .detail p {
+    color: #00ff88;
+}
+.theme-dark .detail button {
+    background: #00ff88;
+    color: #1a1a1a;
+}
+.theme-dark .detail button:hover {
+    background: #ffffff;
+    box-shadow: 0 0 10px #ffffff;
+}
+.theme-dark .fil-shoes1 {
+    fill: #00ff88;
+}
+.theme-dark .fil-shoes2 {
+    fill: #e0e0e0;
+}
+
+/* --- Theme 3: Ocean Blue (Blue/White) --- */
+.theme-blue .container-image {
+    background: linear-gradient(135deg, #00d2ff, #1890ff63);
+}
+.theme-blue .content {
+    background: #ffffff;
+}
+.theme-blue .detail span {
+    color: #2c3e50;
+}
+.theme-blue .detail p {
+    color: #3a7bd5;
+}
+.theme-blue .detail button {
+    background: #3a7bd5;
+    color: white;
+}
+.theme-blue .detail button:hover {
+    background: #00d2ff;
+}
+.theme-blue .fil-shoes1 {
+    fill: #3a7bd5;
+}
+.theme-blue .fil-shoes2 {
+    fill: #2c3e50;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN (Mobile & Tablet)
+   ========================================= */
+
+/* Tablet and smaller screens (max-width: 768px) */
+@media (max-width: 768px) {
+    body {
+        padding: 20px;
+    }
+    
+    .main-container {
+        gap: 40px;
+    }
+}
+
+/* Mobile screens (max-width: 480px) */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .main-container {
+        gap: 30px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 320px;
+    }
+    
+    .variant-wrapper {
+        width: 100%;
+    }
+}
